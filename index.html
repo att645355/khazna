@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الخزنة</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root{--m:#5f9f00;--d:#14170f;--g:#f4f4f7;--ok:#16a34a;--bad:#dc2626;--mut:#7b8172;--lime:#b6e23a}
+*{box-sizing:border-box;font-family:system-ui,Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--g);color:var(--d);line-height:1.7}
+header{background:#0b0b0b;color:#fff;border-bottom:2px solid #7fc400;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:21px;flex:1;display:flex;align-items:center;gap:8px;color:var(--lime)}
+header h1 svg{width:28px;height:28px}
+.hb{background:#ffffff1f;color:#fff;border:0;border-radius:50%;width:38px;height:38px;display:none;align-items:center;justify-content:center;cursor:pointer}
+.hb.on{display:flex}
+.hb svg{width:20px;height:20px}
+main{max-width:900px;margin:0 auto;padding:14px 14px 80px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+.card h2{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+.hero{background:radial-gradient(circle at 80% 30%,#2c3a10 0,#0b0b0b 70%);color:#fff;border-radius:20px;padding:18px 16px;margin-bottom:12px;border:1px solid #2a3a0a}
+.hero b{display:block;font-size:20px;color:var(--lime);line-height:1.4}
+.hero span{font-size:13.5px;color:#d6d6d6}
+.sec{font-size:13px;color:var(--mut);margin:16px 4px 8px;font-weight:700}
+input,select,button,textarea{font-family:inherit;font-size:16px}
+input[type=password],input[type=email],input[type=text],select,textarea{width:100%;padding:12px 14px;border:1px solid #dfe3d6;border-radius:12px;background:#fbfcf8;outline:0}
+input:focus,select:focus{border-color:var(--m);background:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border:0;border-radius:14px;background:#0b0b0b;color:var(--lime);font-weight:700;font-size:16px;cursor:pointer;margin-top:10px}
+.btn.alt{background:#eaf3dc;color:#3d5a10}
+.btn.warn{background:#fdecec;color:#a51b1b}
+.btn:disabled{opacity:.55}
+.lbl{font-size:13px;color:var(--mut);margin:10px 4px 6px;display:block}
+.hide{display:none!important}
+.list{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 4px #0001}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eef0ea;cursor:pointer;min-height:64px}
+.row:last-child{border-bottom:0}
+.row:active{background:#f6f8f1}
+.rt{flex:1;min-width:0}
+.rt b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt small{display:block;font-size:12.5px;color:var(--mut)}
+.av{width:44px;height:44px;border-radius:14px;background:#eaf3dc;display:flex;align-items:center;justify-content:center;color:#4a6b16;flex:none}
+.tag{font-size:11.5px;background:#eceee8;color:#6b7260;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.tag.ok{background:#dcfce7;color:#15803d}
+.tag.pend{background:#fef3c7;color:#92400e}
+.tag.no{background:#fee2e2;color:#991b1b}
+.mut{color:var(--mut);font-size:13.5px}
+.err{background:#fee2e2;color:#991b1b;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.okbox{background:#dcfce7;color:#166534;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px #0001;cursor:pointer}
+.tile .th{width:100%;aspect-ratio:1/1;object-fit:cover;background:#0b0b0b;display:block}
+.tile .tb{padding:8px 10px;font-size:13px;display:flex;align-items:center;gap:6px}
+.tile .tb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#0b0b0b;color:var(--lime)}
+.ph svg{width:34px;height:34px}
+.player{background:#000;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.player video,.player img{width:100%;display:block;max-height:70vh;object-fit:contain;background:#000}
+.player audio{width:100%;padding:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bar .btn{width:auto;flex:1;margin:0;padding:10px 12px;font-size:14px}
+.spin{width:18px;height:18px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.foot{text-align:center;color:#9aa08f;font-size:12px;margin:22px 0 0}
+.prog{height:6px;background:#e6e9df;border-radius:6px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--m);width:0}
+</style>
+</head>
+<body>
+<header>
+  <button class="hb" id="back" aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> الخزنة</h1>
+  <button class="hb" id="adminBtn" aria-label="الأدمن"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button>
+</header>
+<main>
+  <div id="view"></div>
+  <p class="foot">الخزنة · تخزين خاص · <span id="ver">v1</span></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
