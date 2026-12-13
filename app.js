@@ -80,7 +80,7 @@ function renderGate(msg) {
     const b = document.getElementById('go'); b.disabled = true; b.innerHTML = '<span class="spin"></span> بنتحقق...';
     try {
       if (!st.session) { const { error } = await sb.auth.signInAnonymously(); if (error) throw new Error(error.message); }
-      const res = await api('khazna_request_access', { pw, label: who || null });
+      const res = await api('khazna_request_access', { p_pw: pw, p_label: who || null });
       if (!res.ok) { b.disabled = false; b.innerHTML = `${I.key} افتح الخزنة`; return err(res.reason || 'كلمة السر غلط'); }
       await refresh();
     } catch (e) { b.disabled = false; b.innerHTML = `${I.key} افتح الخزنة`; err(e.message); }
@@ -161,15 +161,14 @@ async function renderFolders() {
     ${admin ? `<div class="bar"><button class="btn" id="reqs">${I.bell} طلبات الوصول${pend ? ' ('+pend+')' : ''}</button></div>` : ''}
     <div class="sec">الفولدرات (${folders.length})</div>
     <div class="list" id="fl">${rows}</div>
-    <div class="bar">${chips}${admin ? '' : `<button class="btn warn" id="out">${I.out} خروج</button>`}</div>`,
+    <div class="bar">${chips}<button class="btn warn" id="out">${I.out} خروج</button></div>`,
     { admin: admin });
   document.querySelectorAll('#fl .row[data-id]').forEach(r => r.onclick = () => openFolder(r.dataset.id));
+  document.getElementById('out').onclick = doSignOut;
   if (admin) {
     document.getElementById('reqs').onclick = renderRequests;
     const nf = document.getElementById('newf');
     if (nf) nf.onclick = newFolder;
-  } else {
-    document.getElementById('out').onclick = doSignOut;
   }
 }
 
@@ -326,7 +325,7 @@ async function renderRequests() {
 }
 
 /* ---------- wiring ---------- */
-adminBtn.onclick = () => { if (!st.session) return renderAdminLogin(); refresh(); };
+adminBtn.onclick = () => { if (!st.session) { renderAdminLogin(); return; } refresh(); };
 backBtn.onclick = () => { if (st.folder) renderFolders(); else refresh(); };
 sb?.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { st = { session:null, status:null, folder:null, poll:null }; renderGate(); } });
 boot();
