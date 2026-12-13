@@ -153,12 +153,16 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
-revoke all on function public.khazna_status() from anon;
-revoke all on function public.khazna_request_access(text, text) from anon;
-revoke all on function public.khazna_decide(uuid, text, int) from anon;
+revoke all on function public.khazna_status() from public;
+revoke all on function public.khazna_request_access(text, text) from public;
+revoke all on function public.khazna_decide(uuid, text, int) from public;
+revoke all on function public.khazna_is_admin() from public;
+revoke all on function public.khazna_has_access() from public;
 grant execute on function public.khazna_status() to authenticated;
 grant execute on function public.khazna_request_access(text, text) to authenticated;
 grant execute on function public.khazna_decide(uuid, text, int) to authenticated;
+grant execute on function public.khazna_is_admin() to authenticated;
+grant execute on function public.khazna_has_access() to authenticated;
 
 -- ============================================================
 --  RLS: مفيش أي قراءة للفولدرات/الملفات إلا بموافقة سارية
