@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الخزنة — معاينة الشكل</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="style.css">
+<style>
+.tabs{display:flex;gap:6px;overflow:auto;padding:8px 0 2px}
+.tabs button{border:0;background:#fff;color:#3d5a10;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 3px #0001;white-space:nowrap}
+.tabs button.on{background:#0b0b0b;color:#b6e23a}
+.screen{display:none}.screen.on{display:block}
+.thumb{background:linear-gradient(135deg,#1c2a08,#3a5a0e 60%,#0b0b0b);display:flex;align-items:center;justify-content:center;color:#b6e23a;aspect-ratio:1/1;font-size:26px}
+.thumb.alt{background:linear-gradient(135deg,#2a1a08,#5a3a0e 60%,#0b0b0b)}
+.note{background:#fffbe6;border:1px solid #f0e0a0;color:#6b5a10;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+  <button class="hb on" aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> الخزنة</h1>
+  <button class="hb on" aria-label="الأدمن"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button>
+</header>
+<main>
+  <div class="tabs">
+    <button data-s="gate" class="on">كلمة السر</button>
+    <button data-s="pending">انتظار الموافقة</button>
+    <button data-s="folders">الفولدرات</button>
+    <button data-s="folder">جوه فولدر</button>
+    <button data-s="viewer">مشغّل</button>
+    <button data-s="reqs">طلبات الأدمن</button>
+  </div>
+  <p class="note">دي معاينة شكل بس (بيانات وهمية) — مش الموقع الحقيقي. الحقيقي محتاج المشروع يتوصل الأول.</p>
+
+  <section class="screen on" id="s-gate">
+    <div class="hero"><b>الخزنة مقفولة</b><span>اكتب كلمة سر الخزنة، وبعدها طلبك بيتبعت لأحمودي للموافقة.</span></div>
+    <div class="card"><h2><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> كلمة السر</h2>
+      <span class="lbl">كلمة سر الخزنة</span><input type="password" value="xxxxxxxxxx">
+      <span class="lbl">اسمك (عشان أحمودي يعرف مين بيطلب)</span><input type="text" value="محمد صاحبي">
+      <button class="btn">افتح الخزنة</button>
+      <button class="btn alt">أنا أحمودي (دخول الأدمن)</button>
+    </div>
+    <p class="mut" style="text-align:center">الوصول بيتفتح بعد موافقة أحمودي، ولمدة محددة بس.</p>
+  </section>
+
+  <section class="screen" id="s-pending">
+    <div class="hero"><b>طلبك وصل ✅</b><span>مستني موافقة أحمودي. الصفحة هتفتح لوحدها أول ما يوافق.</span></div>
+    <div class="card"><h2>في انتظار الموافقة</h2>
+      <p class="mut">مفيش أي حاجة بتظهر لحد ما يوافق، والفيديوهات مش متاحة قبل كده.</p>
+      <div class="bar"><button class="btn alt">تحقق تاني</button><button class="btn warn">خروج</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-folders">
+    <div class="hero"><b>أهلاً أحمودي</b><span>دخولك كأدمن دائم</span></div>
+    <div class="bar"><button class="btn">طلبات الوصول (2)</button></div>
+    <div class="sec">الفولدرات (3)</div>
+    <div class="list">
+      <div class="row"><div class="av">📁</div><div class="rt"><b>فيديوهات خاصة</b><small>٥ ملفات · ١٢ ديسمبر</small></div></div>
+      <div class="row"><div class="av">📁</div><div class="rt"><b>صور العيلة</b><small>٢٣ ملف · ١٠ ديسمبر</small></div></div>
+      <div class="row"><div class="av">📁</div><div class="rt"><b>تسجيلات صوتية</b><small>٤ ملفات · ٨ ديسمبر</small></div></div>
+    </div>
+    <div class="bar"><button class="btn alt">+ فولدر جديد</button></div>
+  </section>
+
+  <section class="screen" id="s-folder">
+    <div class="hero"><b>فيديوهات خاصة</b><span>٤ ملفات</span></div>
+    <div class="bar"><button class="btn">+ رفع ملفات</button><button class="btn alt">تعديل الاسم</button><button class="btn warn">مسح الفولدر</button></div>
+    <div class="sec">الملفات</div>
+    <div class="grid">
+      <div class="tile"><div class="thumb">▶</div><div class="tb"><span>مقطع ١.mp4</span></div></div>
+      <div class="tile"><div class="thumb alt">🖼</div><div class="tb"><span>صورة ٢.jpg</span></div></div>
+      <div class="tile"><div class="thumb">🎵</div><div class="tb"><span>تسجيل.m4a</span></div></div>
+      <div class="tile"><div class="thumb alt">📄</div><div class="tb"><span>ورقة.pdf</span></div></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-viewer">
+    <div class="player"><div class="thumb" style="aspect-ratio:16/9">▶ فيديو (رابط مؤقت)</div></div>
+    <div class="card"><h2>مقطع ١.mp4</h2><p class="mut">الرابط مؤقت وبينتهي بعد 60 دقيقة.</p>
+      <div class="bar"><button class="btn warn">مسح الملف</button></div></div>
+  </section>
+
+  <section class="screen" id="s-reqs">
+    <div class="hero"><b>طلبات الوصول</b><span>وافق لمدة محددة، واقدر تلغي في أي وقت.</span></div>
+    <div class="card"><h2 style="font-size:15px">محمد صاحبي</h2><p class="mut">١٣ ديسمبر ٨:٤٠ م · <span class="tag pend">مستني موافقة</span></p>
+      <div class="bar"><button class="btn">ساعتين</button><button class="btn alt">يوم</button><button class="btn alt">أسبوع</button><button class="btn warn">رفض</button></div></div>
+    <div class="card"><h2 style="font-size:15px">سارة</h2><p class="mut">١٣ ديسمبر ٧:١٠ م · <span class="tag ok">مفعّل · ٥ ساعة</span></p>
+      <div class="bar"><button class="btn warn">إلغاء الوصول</button></div></div>
+  </section>
+  <p class="foot">الخزنة · معاينة تصميم</p>
+</main>
+<script>
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + b.dataset.s));
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
